@@ -1,0 +1,41 @@
+seed: 42
+device: cuda
+
+data:
+  # 中文：第二阶段正式真实数据集 manifest，需包含正负样本。
+  # English: Stage 2 formal manifest for the real dataset; it should contain both classes.
+  manifest: real_dataset/manifest.jsonl
+  max_segments: 256
+  num_workers: 0
+
+training:
+  batch_size: 8
+  epochs: 50
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  amp: true
+  patience: 10
+  num_folds: 5
+  monitor: f1_weighted
+  threshold: 0.5
+
+model:
+  hidden_dim: 256
+  graph_hidden_dim: 256
+  num_heads: 4
+  dropout: 0.3
+  lambda_cls: 1.0
+  lambda_dec: 1.0
+  lambda_rec: 1.0
+  # 中文：以下开关仅用于论文消融实验；默认值对应完整 ACD-SSRNet。
+  # English: The switches below are for paper ablations; defaults reproduce the full ACD-SSRNet.
+  use_affective_features: true
+  use_cognitive_features: true
+  use_knowledge_injection: true
+  use_graph_attention: true
+  graph_topology: paper
+  use_ortho_loss: true
+  use_consistency_loss: true
+  use_private_ortho_loss: true
+  use_intra_ortho_loss: true
+  use_reconstruction_loss: true

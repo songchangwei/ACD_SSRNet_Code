@@ -1,0 +1,11 @@
+numpy>=1.26
+PyYAML>=6.0
+scikit-learn>=1.4
+torch>=2.2
+tqdm>=4.66
+transformers>=4.40
+soundfile>=0.12
+torchaudio>=2.2
+funasr>=1.1
+modelscope>=1.14
+pyannote.audio>=4.0

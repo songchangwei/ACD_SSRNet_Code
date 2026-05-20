@@ -1,0 +1,52 @@
+seed: 42
+device: cpu
+
+data:
+  train_tsv: ../data/renzhiwaiqu/cognitive_distortion_train.tsv
+  val_tsv: ../data/renzhiwaiqu/cognitive_distortion_val.tsv
+  # 中文：调试配置同样复用 val 作为 test，方便检查第一阶段评估链路。
+  # English: the debug config also reuses val as test for validating the Stage 1 evaluation path.
+  test_tsv: ../data/renzhiwaiqu/cognitive_distortion_val.tsv
+  train_shuffle: true
+  eval_shuffle: false
+
+model:
+  base_model: ../pretrained_model/roberta-large
+  max_length: 128
+  local_files_only: true
+  gradient_checkpointing: false
+
+training:
+  output_dir: cd_roberta_debug
+  epochs: 1
+  batch_size: 2
+  eval_batch_size: 2
+  lr: 2.0e-5
+  weight_decay: 0.01
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 1.0e-8
+  grad_clip_norm: 1.0
+  accumulation_steps: 1
+  num_workers: 0
+  pin_memory: false
+  persistent_workers: false
+  prefetch_factor: 2
+  train_drop_last: false
+  eval_drop_last: false
+  scheduler_type: none
+  warmup_ratio: 0.0
+  warmup_steps: 0
+  log_every_steps: 50
+  threshold: 0.5
+  monitor: val.micro_f1
+  evaluate_test_every_epoch: true
+
+saving:
+  model_dir: .
+  save_tokenizer: true
+  save_last_model: false
+  last_model_dir: last_model
+  log_dir: logs
+  log_file: stage1_debug.log
+  log_level: INFO

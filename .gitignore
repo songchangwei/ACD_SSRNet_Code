@@ -1,0 +1,48 @@
+__pycache__/
+*.py[cod]
+*.so
+.ipynb_checkpoints/
+.DS_Store
+.env
+.venv/
+venv/
+*.log
+*.tmp
+*.swp
+*.wav
+*.flac
+*.mp3
+
+# Private data placeholders remain documented but untracked.
+data/*
+!data/README.md
+!data/huilongguan_zisha/
+!data/renzhiwaiqu/
+data/huilongguan_zisha/*
+!data/huilongguan_zisha/README.md
+data/renzhiwaiqu/*
+!data/renzhiwaiqu/README.md
+data/merged_cleaned_data.csv
+
+# Local pretrained models are required at runtime but should not be uploaded.
+pretrained_model/*
+!pretrained_model/README.md
+
+# Runtime outputs and checkpoints.
+ACD_SSRNet_Code/cd_roberta/*
+!ACD_SSRNet_Code/cd_roberta/README.md
+ACD_SSRNet_Code/real_dataset/*
+!ACD_SSRNet_Code/real_dataset/README.md
+ACD_SSRNet_Code/real_outputs/*
+!ACD_SSRNet_Code/real_outputs/README.md
+ACD_SSRNet_Code/efficiency_reports/*
+!ACD_SSRNet_Code/efficiency_reports/README.md
+
+# One-off local verification artifacts.
+ACD_SSRNet_Code/stage1_log_verify/
+ACD_SSRNet_Code/stage1_smoke_songcw/
+ACD_SSRNet_Code/stage1_verify_songcw/
+ACD_SSRNet_Code/stage1_yaml_more_verify/
+ACD_SSRNet_Code/stage2_build_verify_one*/
+ACD_SSRNet_Code/tmp_stage2_one_sample.csv
+ACD_SSRNet_Code/评估可解释性/

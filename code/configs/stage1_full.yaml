@@ -1,0 +1,56 @@
+seed: 42
+device: cuda
+
+data:
+  train_tsv: ../data/renzhiwaiqu/cognitive_distortion_train.tsv
+  val_tsv: ../data/renzhiwaiqu/cognitive_distortion_val.tsv
+  # 中文：当前仓库未提供独立 test TSV，默认先复用 val TSV。
+  # English: the repository currently ships no dedicated test TSV, so val TSV is reused by default.
+  # 中文：正式实验建议替换为独立测试集文件。
+  # English: replace this with a dedicated test split for formal experiments.
+  test_tsv: ../data/renzhiwaiqu/cognitive_distortion_val.tsv
+  train_shuffle: true
+  eval_shuffle: false
+
+model:
+  base_model: ../pretrained_model/roberta-large
+  max_length: 256
+  local_files_only: true
+  gradient_checkpointing: false
+
+training:
+  output_dir: cd_roberta
+  epochs: 50
+  batch_size: 4
+  eval_batch_size: 8
+  lr: 2.0e-5
+  weight_decay: 0.01
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 1.0e-8
+  grad_clip_norm: 1.0
+  accumulation_steps: 1
+  num_workers: 0
+  pin_memory: true
+  persistent_workers: false
+  prefetch_factor: 2
+  train_drop_last: false
+  eval_drop_last: false
+  scheduler_type: linear
+  warmup_ratio: 0.1
+  warmup_steps: 0
+  log_every_steps: 100
+  threshold: 0.5
+  monitor: val.micro_f1
+  evaluate_test_every_epoch: true
+
+saving:
+  # 中文：模型默认直接保存在 output_dir 根目录，便于第二阶段直接复用。
+  # English: the model is saved in the output_dir root by default so Stage 2 can reuse it directly.
+  model_dir: .
+  save_tokenizer: true
+  save_last_model: false
+  last_model_dir: last_model
+  log_dir: logs
+  log_file: stage1_train.log
+  log_level: INFO
